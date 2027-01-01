@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1
-# Portfolio API - .NET 10 build stage
+# Portfolio API - .NET 10 build stage (build context is the Portfolio folder)
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
-COPY Portfolio/Portfolio.csproj Portfolio/
-RUN dotnet restore Portfolio/Portfolio.csproj
-COPY Portfolio/ Portfolio/
-RUN dotnet publish Portfolio/Portfolio.csproj -c Release -o /app/publish /p:UseAppHost=false
+COPY Portfolio.csproj ./
+RUN dotnet restore Portfolio.csproj
+COPY . ./
+RUN dotnet publish Portfolio.csproj -c Release -o /app/publish /p:UseAppHost=false
 
 # Runtime stage
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
