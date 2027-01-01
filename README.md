@@ -4,12 +4,12 @@
 **Swagger UI:** https://portfolio-api-xi-five.vercel.app/swagger/index.html
 
 
-A RESTful backend API for managing and serving a developer portfolio, built with ASP.NET Core (.NET 10) and SQL Server. It provides endpoints for projects, skills, tech stacks, technologies, certificates, profile/CV management, GitHub integration, website/project analytics, JWT-authenticated admin operations, and contact form email delivery.
+A RESTful backend API for managing and serving a developer portfolio, built with ASP.NET Core (.NET 11) and SQL Server. It provides endpoints for projects, skills, tech stacks, technologies, certificates, profile/CV management, GitHub integration, website/project analytics, JWT-authenticated admin operations, and contact form email delivery.
 
 ## Technologies Used
 
-- **ASP.NET Core Web API (.NET 10)** (`net10.0`)
-- **Entity Framework Core 10** & **SQL Server** (`Microsoft.EntityFrameworkCore.SqlServer`)
+- **ASP.NET Core Web API (.NET 11)** (`net11.0`)
+- **Entity Framework Core 11** & **SQL Server** (`Microsoft.EntityFrameworkCore.SqlServer`)
 - **ASP.NET Core Identity** & **JWT Bearer Authentication**
 - **AutoMapper** for object-to-object mapping
 - **FluentValidation** for request validation
@@ -44,7 +44,7 @@ Portfolio-API/
 
 ### Prerequisites
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 - SQL Server instance
 
 ### Configuration
@@ -79,7 +79,7 @@ docker compose up --build
 
 The API waits for the database health check, then applies its EF Core migrations and seeds the admin user, so the first run against an empty database is all that is needed. Data lives in the `sqldata` volume.
 
-`Portfolio/Dockerfile` is a two-stage .NET 10 build that listens on `$PORT` when the host provides one (that is how the live API runs) and on 8080 otherwise. `.github/workflows/docker.yml` builds the image, starts the stack, waits for Swagger and checks the public endpoints on every push.
+`Portfolio/Dockerfile` is a two-stage .NET 11 build that listens on `$PORT` when the host provides one (that is how the live API runs) and on 8080 otherwise. `.github/workflows/docker.yml` builds the image, starts the stack, waits for Swagger and checks the public endpoints on every push.
 
 ## Screenshots
 
