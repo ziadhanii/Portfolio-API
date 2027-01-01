@@ -32,7 +32,7 @@ jobs:
           echo '--- OpenAPI document'
           curl -s http://localhost:8080/swagger/v1/swagger.json | head -c 400; echo
           echo '--- public endpoints'
-          for p in /api/projects /api/skills /api/technologies /api/certificates /api/profile; do
+          for p in /Projects /Skills /Technologies /Certificates /Profile /GitHub /Analytics; do
             curl -s -o /dev/null -w "$p %{http_code}\n" "http://localhost:8080$p" || true
           done
 
