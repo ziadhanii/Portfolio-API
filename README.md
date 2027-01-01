@@ -1,6 +1,6 @@
 # Portfolio API
 
-**Live:** https://portfolio-api-xi-five.vercel.app/swagger
+**Live:** https://portfolio-api-xi-five.vercel.app/swagger/index.html
 
 
 A RESTful backend API for managing and serving a developer portfolio, built with ASP.NET Core (.NET 10) and SQL Server. It provides endpoints for projects, skills, tech stacks, technologies, certificates, profile/CV management, GitHub integration, website/project analytics, JWT-authenticated admin operations, and contact form email delivery.
