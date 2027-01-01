@@ -102,13 +102,19 @@ try
     var context = services.GetRequiredService<ApplicationDbContext>();
     await context.Database.MigrateAsync();
 
-    var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
-    await ApplicationDbSeeder.SeedAdmin(userManager);
 }
 catch (Exception ex)
 {
     var logger = services.GetRequiredService<ILogger<Program>>();
     logger.LogError(ex, "An error occurred during migration");
 }
+
+// Seeding runs outside the catch above on purpose: a database with no users and no
+// configured admin password must stop startup instead of quietly serving without an admin.
+var seedingUserManager = services.GetRequiredService<UserManager<ApplicationUser>>();
+await ApplicationDbSeeder.SeedAdmin(
+    seedingUserManager,
+    app.Configuration,
+    services.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(ApplicationDbSeeder)));
 
 app.Run();

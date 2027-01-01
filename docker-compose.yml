@@ -24,6 +24,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: "Server=db,1433;Database=Portfolio;User Id=sa;Password=${SQL_PASSWORD:-Portfolio!Pass123};TrustServerCertificate=True;MultipleActiveResultSets=true"
       Jwt__Key: "${JWT_KEY:-docker-compose-development-key-change-me-1234567890}"
+      Seed__AdminPassword: "${SEED_ADMIN_PASSWORD:?set SEED_ADMIN_PASSWORD to the password for the initial admin account}"
       AllowedOrigins__0: "http://localhost:5173"
     ports:
       - "8080:8080"

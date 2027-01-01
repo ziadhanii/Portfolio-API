@@ -8,6 +8,9 @@ on:
 jobs:
   docker:
     runs-on: ubuntu-latest
+    env:
+      # CI-only throwaway password for the seed admin of the throwaway compose database.
+      SEED_ADMIN_PASSWORD: CiOnly-Seed-Pass-2027
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +35,10 @@ jobs:
           curl -s -o /dev/null -w 'swagger/index.html %{http_code}\n' http://localhost:8080/swagger/index.html
           echo '--- OpenAPI document'
           curl -s http://localhost:8080/swagger/v1/swagger.json | head -c 400; echo
+          echo '--- seeded admin login'
+          curl -s -o /dev/null -w 'login %{http_code}\n' -X POST http://localhost:8080/Authentication/login \
+            -H 'Content-Type: application/json' \
+            -d "{\"email\":\"ziadhani64@gmail.com\",\"password\":\"$SEED_ADMIN_PASSWORD\"}"
           echo '--- public endpoints'
           for p in /Projects /Skills /Technologies /Certificates /Profile /Stacks /Analytics/summary; do
             curl -s -o /dev/null -w "$p %{http_code}\n" "http://localhost:8080$p" || true

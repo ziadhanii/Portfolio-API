@@ -6,7 +6,7 @@ using Portfolio.Models;
 
 namespace Portfolio.Services;
 
-public class ContactService(IOptions<EmailSettings> emailSettings) : IContactService
+public class ContactService(IOptions<EmailSettings> emailSettings, ILogger<ContactService> logger) : IContactService
 {
     private readonly EmailSettings _emailSettings = emailSettings.Value;
 
@@ -90,8 +90,9 @@ Ziad Hany
 
             return true;
         }
-        catch
+        catch (Exception ex)
         {
+            logger.LogError(ex, "Failed to send the contact form message");
             return false;
         }
     }

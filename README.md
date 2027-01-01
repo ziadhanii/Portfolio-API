@@ -54,7 +54,8 @@ Configure the required settings in `Portfolio/appsettings.json` (or via User Sec
 - `ConnectionStrings:DefaultConnection` — SQL Server connection string
 - `Jwt:Key` — Secret key used for signing JWT tokens
 - `AllowedOrigins` — Array of allowed CORS origins
-- `EmailSettings` — SMTP server configuration (`SmtpServer`, `SmtpPort`, `SmtpUsername`, `SmtpPassword`, `FromEmail`, `FromName`)
+- `EmailSettings` — SMTP server configuration (`SmtpServer`, `SmtpPort`, `SmtpUsername`, `SmtpPassword`, `FromEmail`, `FromName`). Keep `SmtpPassword` out of the file: set `EmailSettings__SmtpPassword` (and `EmailSettings__SmtpUsername`) in the environment.
+- `Seed:AdminPassword` — the password for the initial admin account. It is only used when the database has no users yet, and startup fails with a clear error if it is missing, so set `Seed__AdminPassword` in the environment of any deployment that points at an empty database.
 
 ### Run Locally
 
@@ -71,8 +72,13 @@ On startup, the application automatically applies pending Entity Framework Core 
 The API and its SQL Server come up together:
 
 ```bash
+export SQL_PASSWORD='<sa password for the local container>'
+export JWT_KEY='<signing key for the local container>'
+export SEED_ADMIN_PASSWORD='<password for the seeded admin>'
 docker compose up --build
 ```
+
+The last two have no default on purpose: compose stops with an error if they are missing, so a stack never comes up on a password that is written in the repository.
 
 - Swagger UI: http://localhost:8080/swagger
 - SQL Server: localhost:1433 (`sa` password from `SQL_PASSWORD`, default `Portfolio!Pass123`)
