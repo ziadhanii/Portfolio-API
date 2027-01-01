@@ -21,7 +21,7 @@ public static class DependencyInjection
                     .WithOrigins(configuration.GetSection("AllowedOrigins").Get<string[]>()!)
             )
         );
-        services.AddAutoMapper(typeof(MappingProfile));
+        services.AddAutoMapper(_ => { }, typeof(MappingProfile));
 
         services.Configure<EmailSettings>(configuration.GetSection("EmailSettings"));
         

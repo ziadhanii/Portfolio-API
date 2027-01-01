@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
@@ -82,8 +83,8 @@ Ziad Hany
             await client.ConnectAsync(_emailSettings.SmtpServer, _emailSettings.SmtpPort, SecureSocketOptions.StartTls);
             await client.AuthenticateAsync(_emailSettings.SmtpUsername, _emailSettings.SmtpPassword);
 
-            await client.SendAsync(adminMessage);
-            await client.SendAsync(confirmationMessage);
+            await client.SendAsync(new SendRequest(adminMessage));
+            await client.SendAsync(new SendRequest(confirmationMessage));
 
             await client.DisconnectAsync(true);
 
