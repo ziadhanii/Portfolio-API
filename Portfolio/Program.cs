@@ -74,6 +74,33 @@ app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+
+// The published live link lands here, so the root shows what the API offers
+// and points at the interactive documentation.
+app.MapGet("/", () => Results.Content("""
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio API</title>
+</head>
+<body style="font-family: system-ui, sans-serif; margin: 3rem auto; max-width: 40rem; line-height: 1.6;">
+    <h1>Portfolio API</h1>
+    <p>Interactive documentation: <a href="/swagger/index.html">/swagger/index.html</a></p>
+    <p>Public endpoints:</p>
+    <ul>
+        <li><a href="/Profile">/Profile</a></li>
+        <li><a href="/Projects">/Projects</a></li>
+        <li><a href="/Skills">/Skills</a></li>
+        <li><a href="/Stacks">/Stacks</a></li>
+        <li><a href="/Technologies">/Technologies</a></li>
+        <li><a href="/Certificates">/Certificates</a></li>
+        <li><a href="/Analytics/summary">/Analytics/summary</a></li>
+    </ul>
+</body>
+</html>
+""", "text/html"));
 app.UseExceptionHandler();
 app.UseStaticFiles();
 

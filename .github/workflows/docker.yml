@@ -28,11 +28,12 @@ jobs:
       - name: Smoke test
         run: |
           set -e
+          curl -s -o /dev/null -w '/ %{http_code}\n' http://localhost:8080/
           curl -s -o /dev/null -w 'swagger/index.html %{http_code}\n' http://localhost:8080/swagger/index.html
           echo '--- OpenAPI document'
           curl -s http://localhost:8080/swagger/v1/swagger.json | head -c 400; echo
           echo '--- public endpoints'
-          for p in /Projects /Skills /Technologies /Certificates /Profile /GitHub /Analytics; do
+          for p in /Projects /Skills /Technologies /Certificates /Profile /Stacks /Analytics/summary; do
             curl -s -o /dev/null -w "$p %{http_code}\n" "http://localhost:8080$p" || true
           done
 
