@@ -80,3 +80,9 @@ docker compose up --build
 The API waits for the database health check, then applies its EF Core migrations and seeds the admin user, so the first run against an empty database is all that is needed. Data lives in the `sqldata` volume.
 
 `Portfolio/Dockerfile` is a two-stage .NET 10 build that listens on `$PORT` when the host provides one (that is how the live API runs) and on 8080 otherwise. `.github/workflows/docker.yml` builds the image, starts the stack, waits for Swagger and checks the public endpoints on every push.
+
+## Screenshots
+
+| API tags (1 of 2) | API tags (2 of 2) |
+|:--:|:--:|
+| <img src="docs/screenshots/api-tags-top.png" alt="Tag groups hold the operations: Analytics, Authentication, Certificates, Contact and more." width="420"> | <img src="docs/screenshots/api-tags-rest.png" alt="The rest of the catalogue: Profile, Projects, Skills, Stacks and Technologies." width="420"> |
