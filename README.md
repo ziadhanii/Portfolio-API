@@ -1,6 +1,7 @@
 # Portfolio API
 
-**Live:** https://portfolio-api-xi-five.vercel.app/swagger/index.html
+**Live base URL:** https://portfolio-api-xi-five.vercel.app  
+**Swagger UI:** https://portfolio-api-xi-five.vercel.app/swagger/index.html
 
 
 A RESTful backend API for managing and serving a developer portfolio, built with ASP.NET Core (.NET 10) and SQL Server. It provides endpoints for projects, skills, tech stacks, technologies, certificates, profile/CV management, GitHub integration, website/project analytics, JWT-authenticated admin operations, and contact form email delivery.
@@ -43,7 +44,7 @@ Portfolio-API/
 
 ### Prerequisites
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - SQL Server instance
 
 ### Configuration
@@ -63,7 +64,7 @@ dotnet restore
 dotnet run
 ```
 
-On startup, the application automatically applies pending Entity Framework Core migrations and seeds the default admin user. Once running, Swagger UI is served at the root URL (`https://localhost:5001/`).
+On startup, the application automatically applies pending Entity Framework Core migrations and seeds the default admin user. Once running, Swagger UI is served at `/swagger` (`https://localhost:5001/swagger`).
 
 ## Run it with Docker
 
